@@ -17,13 +17,9 @@ process.on('uncaughtException', error => {
         await server.initialize();
         server.start();
 
-        // Start Signup Worker (Kafka consumer for user-signup topic from Backend)
-        const { startSignupWorker } = await import('./Worker/signup.worker');
-        startSignupWorker();
-
-        // Start Ticket Worker (Kafka consumer for all ticket-related topics)
-        const { startTicketWorker } = await import('./Worker/ticket.worker');
-        startTicketWorker();
+        // Start unified Kafka consumer for all notification events
+        const { startNotificationWorker } = await import('./Worker/notification.worker');
+        startNotificationWorker();
 
 
         for (const exitSignal of exitSignals) {

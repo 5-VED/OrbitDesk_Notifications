@@ -109,7 +109,7 @@ export class Orchestrator {
         otp,
         email,
         name: name || email.split('@')[0],
-        expiresIn: '10',
+        expiresIn: '2',
       };
 
       const { subject, html } = await TemplateService.renderEmail("send_otp", templateData);
