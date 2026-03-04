@@ -49,6 +49,9 @@ export class Orchestrator {
       case "ticket-status-changed":
         await this.handleTicketStatusChangedEmail(payload);
         break;
+      // case "ticket-escalated":
+      //   await this.handleTicketEscalatedEmail(payload);
+      //   break;
 
       // SLA events
       case "sla-warning":
