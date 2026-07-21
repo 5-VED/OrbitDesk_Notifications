@@ -1,7 +1,7 @@
 import express, { NextFunction, Request, Response, ErrorRequestHandler } from 'express';
-import helmet from "helmet";
-import hpp from "hpp";
-import cors from "cors";
+import helmet from 'helmet';
+import hpp from 'hpp';
+import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import moment from 'moment';
 import { readFileSync, writeFileSync } from 'fs';
@@ -9,7 +9,7 @@ import { freemem } from 'os';
 import { config } from './Config/config';
 import logger from './Config/Logger';
 import connectMongoDB from './Database/MongoDB';
-import errorHandler from "./Middlewares/ErrorHandler";
+import errorHandler from './Middlewares/ErrorHandler';
 import { IndexRoute } from './Routers';
 import { IRoutes } from './Common/interfaces/IRoutes';
 import { ILooseObject } from './Common/interfaces/ILooseObject';
@@ -18,9 +18,7 @@ import { HTTP_CODES } from './Common/Constants/enums';
 import message from './Common/Constants/Messages';
 import ApiError from './Common/ErrorResponse';
 
-
 const FILE_PATH = '';
-
 
 export default class App {
     public app: express.Application;
@@ -38,20 +36,9 @@ export default class App {
     public async initialize(): Promise<void> {
         await this.connect();
         // await redisClient
-        // this.initializeRabbitMQ()
         this.initializeRoutes(new IndexRoute(this.app));
         this.initializeErrorHandling();
     }
-
-    // public async initializeRabbitMQ(): Promise<any> {
-    //     try {
-    //         const rabbitMQConnection = new RabbitMQConnectin();
-    //         await rabbitMQConnection.connect();
-    //     } catch (error: unknown) {
-    //         logger.error("❌ RabbitMQ connection failed:", error);
-    //         process.exit(1);
-    //     }
-    // }
 
     public async connect(): Promise<void> {
         try {
@@ -88,16 +75,20 @@ export default class App {
 
     private initializeMiddlewares() {
         // Security middlewares
-        this.app.use(helmet({
-            contentSecurityPolicy: this.env === 'production',
-            crossOriginEmbedderPolicy: this.env === 'production',
-        }));
+        this.app.use(
+            helmet({
+                contentSecurityPolicy: this.env === 'production',
+                crossOriginEmbedderPolicy: this.env === 'production',
+            }),
+        );
         this.app.use(hpp());
-        this.app.use(cors({
-            origin: this.env === 'production' ? process.env.CORS_ORIGIN : '*',
-            credentials: true,
-            methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-        }));
+        this.app.use(
+            cors({
+                origin: this.env === 'production' ? process.env.CORS_ORIGIN : '*',
+                credentials: true,
+                methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+            }),
+        );
 
         // Request parsing
         this.app.use(express.json({ limit: '10mb' }));
@@ -138,7 +129,7 @@ export default class App {
                 timestamp: new Date(),
                 uptime: process.uptime(),
                 memory: process.memoryUsage(),
-                status: 'OK'
+                status: 'OK',
             });
         });
 

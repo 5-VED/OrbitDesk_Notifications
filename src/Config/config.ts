@@ -11,39 +11,32 @@ const parsedEnv = dotenvParseVariables(mergedEnv);
 const env = process.env.NODE_ENV || 'development';
 
 export const config = {
-	env,
-	isDevelopment: env === 'development',
-	isProduction: env === 'production',
-	isTest: env === 'test',
-	port: Number(parsedEnv.PORT) || 3001,
-	database: {
-		host: parsedEnv.DB_HOST,
-		port: parsedEnv.DB_PORT,
-		name: parsedEnv.DB_NAME,
-		username: parsedEnv.DB_USER,
-		password: parsedEnv.DB_PASSWORD,
-		mongo: {
-			uri: parsedEnv.MONGODB_URI,
-		},
-	},
-	email: {
-		user: parsedEnv.SMTP_USER,
-		password: parsedEnv.SMTP_PASS,
-		host: parsedEnv.SMTP_HOST,
-		port: parsedEnv.SMTP_PORT,
-	},
-	server: {
-		memoryUsageTimeOut: (parsedEnv.MEMORY_USAGE_TIMEOUT),
-		activateNewRelic: true
-	},
-	jwt: {
-		secret: parsedEnv.JWT_SECRET,
-		expiresIn: parsedEnv.JWT_EXPIRES_IN,
-	},
-	kafka: {
-		brokers: parsedEnv.KAFKA_BROKERS || parsedEnv.KAFKA_BROKER || 'localhost:9092',
-	},
-	rabbitmq: {
-		url: parsedEnv.RABBITMQ_URL,
-	}
+    env,
+    isDevelopment: env === 'development',
+    isProduction: env === 'production',
+    isTest: env === 'test',
+    port: Number(parsedEnv.PORT) || 3001,
+    database: {
+        host: parsedEnv.DB_HOST,
+        port: parsedEnv.DB_PORT,
+        name: parsedEnv.DB_NAME,
+        username: parsedEnv.DB_USER,
+        password: parsedEnv.DB_PASSWORD,
+        mongo: {
+            uri: parsedEnv.MONGODB_URI,
+        },
+    },
+    email: {
+        user: parsedEnv.SMTP_USER,
+        password: parsedEnv.SMTP_PASS,
+        host: parsedEnv.SMTP_HOST,
+        port: parsedEnv.SMTP_PORT,
+    },
+    server: {
+        memoryUsageTimeOut: parsedEnv.MEMORY_USAGE_TIMEOUT,
+        activateNewRelic: true,
+    },
+    kafka: {
+        brokers: parsedEnv.KAFKA_BROKERS,
+    },
 };

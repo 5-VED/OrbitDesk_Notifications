@@ -289,7 +289,6 @@ export class TemplateService {
       subject: '✅ Ticket Resolved: #{{ticket_id}} - {{ticket_subject}}',
       html: ticket_resolved_template
     },
-
     // SLA templates
     "sla-warning": {
       subject: '⚠️ SLA Warning: Ticket #{{ticket_id}} needs attention',

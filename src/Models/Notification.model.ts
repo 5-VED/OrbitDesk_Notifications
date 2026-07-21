@@ -10,7 +10,7 @@ export interface INotificationLog extends Document {
 	eventId?: string; // Idempotency key (Kafka message ID)
 
 	// Channel and recipient
-	channel: 'email' | 'push' | 'inapp' | 'sms' | 'webhook';
+	channel: 'email' | 'push' | 'sms' | 'webhook';
 	recipient: string; // Email address / device token / user ID
 	recipientUserId?: string;
 
@@ -53,7 +53,7 @@ const NotificationLogSchema = new Schema<INotificationLog>(
 		},
 		channel: {
 			type: String,
-			enum: ['email', 'push', 'inapp', 'sms', 'webhook'],
+			enum: ['email', 'push',  'sms', 'webhook'],
 			required: true,
 		},
 		recipient: {

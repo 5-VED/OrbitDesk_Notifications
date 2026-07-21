@@ -5,14 +5,7 @@ import { Orchestrator } from '../Orchestrator/orchestrator.service';
 
 const AUTH_TOPICS = ['user-signup', 'otp'];
 
-const TICKET_TOPICS = [
-    'ticket-created',
-    'ticket-assigned',
-    'ticket-commented',
-    'ticket-status-changed',
-    'sla-warning',
-    'sla-breach',
-];
+const TICKET_TOPICS = ['ticket-created', 'ticket-assigned', 'ticket-commented', 'ticket-status-changed', 'sla-warning', 'sla-breach'];
 
 const ALL_TOPICS = [...AUTH_TOPICS, ...TICKET_TOPICS];
 
@@ -37,7 +30,7 @@ interface TicketEventPayload {
 export async function startNotificationWorker(): Promise<void> {
     const brokers = String(config.kafka.brokers)
         .split(',')
-        .map((b) => b.trim())
+        .map(b => b.trim())
         .filter(Boolean);
     const clientId = process.env.KAFKA_CLIENT_ID || 'notification-service';
     const groupId = 'notification-group';
@@ -92,7 +85,6 @@ export async function startNotificationWorker(): Promise<void> {
 // ============================================
 // AUTH EVENT HANDLERS
 // ============================================
-
 async function handleAuthEvent(topic: string, payload: any): Promise<void> {
     switch (topic) {
         case 'user-signup':
@@ -107,7 +99,7 @@ async function handleAuthEvent(topic: string, payload: any): Promise<void> {
                 email: payload.email,
                 otp: payload.otp,
                 name: payload.name,
-                expiresIn:'2',
+                expiresIn: '2',
             });
             break;
 
@@ -119,7 +111,6 @@ async function handleAuthEvent(topic: string, payload: any): Promise<void> {
 // ============================================
 // TICKET EVENT HANDLERS
 // ============================================
-
 async function handleTicketEvent(topic: string, payload: TicketEventPayload): Promise<void> {
     switch (topic) {
         case 'ticket-created':

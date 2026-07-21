@@ -67,7 +67,6 @@ export class Orchestrator {
   // ============================================
   // AUTH EMAIL HANDLERS
   // ============================================
-
   /**
    * Send welcome email to new users
    */
@@ -179,7 +178,6 @@ export class Orchestrator {
   // ============================================
   // TICKET EMAIL HANDLERS
   // ============================================
-
   /**
    * Send ticket created notification to assigned agent
    */
@@ -314,7 +312,6 @@ export class Orchestrator {
   // ============================================
   // SLA EMAIL HANDLERS
   // ============================================
-
   /**
    * Send SLA warning notification
    */

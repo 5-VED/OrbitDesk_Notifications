@@ -5,11 +5,6 @@ export interface IConfig {
     isTest: boolean;
     port: number;
     database: {
-        host: string;
-        port: number | string;
-        name: string;
-        username: string;
-        password: string;
         mongo: {
             uri: string;
         };
@@ -30,8 +25,5 @@ export interface IConfig {
     };
     kafka: {
         brokers: string | string[];
-    };
-    rabbitmq: {
-        url: string;
     };
 }

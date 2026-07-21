@@ -10,9 +10,6 @@ export class IndexRoute implements IRoutes {
     }
 
     private initializeRoutes(app: Application) {
-        // Notification service doesn't expose user endpoints
-        // All user management is handled by the Backend service
-
         logger.info('Routes initiated...');
     }
 }
