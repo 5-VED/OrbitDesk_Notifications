@@ -39,4 +39,9 @@ export const config = {
     kafka: {
         brokers: parsedEnv.KAFKA_BROKERS,
     },
+    twillio: {
+        TWILIO_ACCOUNT_SID: parsedEnv.TWILIO_ACCOUNT_SID,
+        TWILIO_AUTH_TOKEN: parsedEnv.TWILIO_AUTH_TOKEN,
+        TWILIO_PHONE_NUMBER: parsedEnv.TWILIO_PHONE_NUMBER,
+    },
 };
