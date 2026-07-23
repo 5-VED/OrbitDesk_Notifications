@@ -3,7 +3,6 @@ import logger from '../Config/Logger';
 import { config } from '../Config/config';
 import { Orchestrator } from '../Orchestrator/orchestrator.service';
 
-
 const AUTH_TOPICS = ['user-signup', 'otp'];
 
 const TICKET_TOPICS = ['ticket-created', 'ticket-assigned', 'ticket-commented', 'ticket-status-changed', 'sla-warning', 'sla-breach'];
