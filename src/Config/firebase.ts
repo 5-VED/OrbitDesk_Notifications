@@ -1,11 +1,10 @@
-import admin from 'firebase-admin';
+import { initializeApp, cert, App } from 'firebase-admin/app';
 import path from 'path';
 
 const serviceAccountPath = path.resolve(__dirname, '../../OrbitDesk_ServiceAccount_Keys.json');
 const serviceAccount = require(serviceAccountPath);
-
-admin.initializeApp({
-    credential: admin.cert(serviceAccount),
+const firebaseApp: App = initializeApp({
+    credential: cert(serviceAccount),
 });
 
-export default admin;
+export default firebaseApp;
