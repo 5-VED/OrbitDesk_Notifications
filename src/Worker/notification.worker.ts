@@ -3,6 +3,7 @@ import logger from '../Config/Logger';
 import { config } from '../Config/config';
 import { Orchestrator } from '../Orchestrator/orchestrator.service';
 
+
 const AUTH_TOPICS = ['user-signup', 'otp'];
 
 const TICKET_TOPICS = ['ticket-created', 'ticket-assigned', 'ticket-commented', 'ticket-status-changed', 'sla-warning', 'sla-breach'];
@@ -88,14 +89,14 @@ export async function startNotificationWorker(): Promise<void> {
 async function handleAuthEvent(topic: string, payload: any): Promise<void> {
     switch (topic) {
         case 'user-signup':
-            await Orchestrator.handleEmailEvent('user-signup', {
+            await Orchestrator.sendEmailForEvent('user-signup', {
                 _id: payload.user_id,
                 email: payload.email,
             });
             break;
 
         case 'otp':
-            await Orchestrator.handleEmailEvent('otp', {
+            await Orchestrator.sendEmailForEvent('otp', {
                 email: payload.email,
                 otp: payload.otp,
                 name: payload.name,
@@ -115,7 +116,7 @@ async function handleTicketEvent(topic: string, payload: TicketEventPayload): Pr
     switch (topic) {
         case 'ticket-created':
             if (payload.assignee?.email) {
-                await Orchestrator.handleEmailEvent('ticket-created', {
+                await Orchestrator.sendEmailForEvent('ticket-created', {
                     recipient_email: payload.assignee.email,
                     recipient_name: payload.assignee.name,
                     ticket_id: payload.ticket_id,
@@ -129,7 +130,7 @@ async function handleTicketEvent(topic: string, payload: TicketEventPayload): Pr
 
         case 'ticket-assigned':
             if (payload.assignee?.email) {
-                await Orchestrator.handleEmailEvent('ticket-assigned', {
+                await Orchestrator.sendEmailForEvent('ticket-assigned', {
                     recipient_email: payload.assignee.email,
                     recipient_name: payload.assignee.name,
                     ticket_id: payload.ticket_id,
@@ -149,7 +150,7 @@ async function handleTicketEvent(topic: string, payload: TicketEventPayload): Pr
             if (payload.recipients && payload.recipients.length > 0) {
                 for (const recipient of payload.recipients) {
                     if (recipient.email !== payload.author?.email) {
-                        await Orchestrator.handleEmailEvent('ticket-commented', {
+                        await Orchestrator.sendEmailForEvent('ticket-commented', {
                             recipient_email: recipient.email,
                             recipient_name: recipient.name,
                             ticket_id: payload.ticket_id,
@@ -165,7 +166,7 @@ async function handleTicketEvent(topic: string, payload: TicketEventPayload): Pr
 
         case 'ticket-status-changed':
             if ((payload.new_status === 'solved' || payload.new_status === 'closed') && payload.requester_email) {
-                await Orchestrator.handleEmailEvent('ticket-resolved', {
+                await Orchestrator.sendEmailForEvent('ticket-resolved', {
                     recipient_email: payload.requester_email,
                     ticket_id: payload.ticket_id,
                     ticket_subject: payload.ticket_subject,
@@ -177,7 +178,7 @@ async function handleTicketEvent(topic: string, payload: TicketEventPayload): Pr
 
         case 'sla-warning':
             if (payload.assignee_email) {
-                await Orchestrator.handleEmailEvent('sla-warning', {
+                await Orchestrator.sendEmailForEvent('sla-warning', {
                     recipient_email: payload.assignee_email,
                     ticket_id: payload.ticket_id,
                     ticket_subject: payload.ticket_subject,
@@ -190,7 +191,7 @@ async function handleTicketEvent(topic: string, payload: TicketEventPayload): Pr
 
         case 'sla-breach':
             if (payload.assignee_email) {
-                await Orchestrator.handleEmailEvent('sla-breach', {
+                await Orchestrator.sendEmailForEvent('sla-breach', {
                     recipient_email: payload.assignee_email,
                     ticket_id: payload.ticket_id,
                     ticket_subject: payload.ticket_subject,

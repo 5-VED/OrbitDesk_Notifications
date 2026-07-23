@@ -8,7 +8,7 @@ export class SmsAdapter {
             const result = await client.messages.create({
                 body: 'message',
                 from: config.twillio.TWILIO_PHONE_NUMBER as string,
-                to: to, // e.g. '+919876543210'
+                to: to,
             });
             logger.info('Message sent:', result.sid);
             return result;
