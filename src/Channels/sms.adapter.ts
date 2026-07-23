@@ -6,7 +6,7 @@ export class SmsAdapter {
     static async send(to: string, body: string): Promise<any> {
         try {
             const result = await client.messages.create({
-                body: 'message',
+                body: body,
                 from: config.twillio.TWILIO_PHONE_NUMBER as string,
                 to: to,
             });
