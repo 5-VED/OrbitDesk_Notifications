@@ -1,16 +1,3 @@
-export type EmailEventType =
-    | "user-signup"
-    | "login_notification"
-    | "password_reset"
-    | "otp"
-    | "ticket-created"
-    | "ticket-assigned"
-    | "ticket-commented"
-    | "ticket-resolved"
-    | "ticket-status-changed"
-    | "sla-warning"
-    | "sla-breach";
-
 export interface SignupPayload {
     _id: string;
     email: string;
